@@ -1,0 +1,13 @@
+:host {
+  display: inline-flex;
+  gap: 2px;
+}
+
+ion-icon {
+  font-size: var(--star-size, 13px);
+  color: #e3dac7;
+
+  &.filled {
+    color: var(--app-gold);
+  }
+}

@@ -1,0 +1,25 @@
+:root {
+  /* Paleta */
+  --app-bg: #f7f3ec;
+  --app-card: #ffffff;
+  --app-ink: #1a1410;
+  --app-muted: #6f6659;
+  --app-border: #e6dfd2;
+  --app-gold: #c9973f;
+
+  /* Tipografía */
+  --app-font-display: 'Fraunces', Georgia, serif;
+  --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ion-font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+
+  /* Ionic */
+  --ion-background-color: var(--app-bg);
+  --ion-text-color: var(--app-ink);
+
+  --ion-color-primary: #c9973f;
+  --ion-color-primary-rgb: 201, 151, 63;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #b18537;
+  --ion-color-primary-tint: #cfa252;
+}

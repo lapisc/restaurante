@@ -1,0 +1,134 @@
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-card);
+  color: var(--app-ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+
+  &::placeholder { color: #9b9283; }
+  &:focus { border-color: var(--app-gold); }
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.chip {
+  flex: none;
+  padding: 8px 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-card);
+  color: var(--app-ink);
+  font-family: var(--app-font-mono);
+  font-size: 12px;
+
+  &.active {
+    border-color: var(--app-ink);
+    background: var(--app-ink);
+    color: #fff;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 16px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 72px 1fr 16px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  &:active { transform: scale(0.985); }
+}
+
+.thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.info {
+  min-width: 0;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.desc {
+  margin: 4px 0 8px;
+  overflow: hidden;
+  color: var(--app-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meta-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--app-muted);
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+}
+
+.price {
+  font-family: var(--app-font-display);
+  font-size: 20px;
+  color: var(--app-gold);
+}
+
+.chevron {
+  color: #b5ab9a;
+  font-size: 16px;
+}
+
+.empty {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--app-muted);
+}

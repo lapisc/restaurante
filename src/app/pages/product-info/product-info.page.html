@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true">
+  <div
+    #hero
+    class="hero"
+    (touchstart)="onTouchStart($event, hero)"
+    (touchmove)="onTouchMove($event)"
+    (touchend)="onTouchEnd($event)"
+    (touchcancel)="onTouchEnd($event)"
+  >
+    <img
+      class="hero-img"
+      [class.animating]="animating()"
+      [style.transform]="'scale(' + scale() + ')'"
+      [style.transform-origin]="origin()"
+      [src]="product.image"
+      [alt]="product.name"
+      draggable="false"
+    />
+  </div>
+
+  <button class="circle-btn back" aria-label="Volver" (click)="goBack()">
+    <ion-icon name="chevron-back"></ion-icon>
+  </button>
+
+  <section class="body">
+    <div class="title-row">
+      <h1>{{ product.name }}</h1>
+      <span class="price">{{ product.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
+    </div>
+
+    <div class="meta">
+      <app-rating-stars [rating]="product.rating"></app-rating-stars>
+      <span class="mono">{{ product.rating.toFixed(1) }}</span>
+      <span class="mono"><ion-icon name="time-outline"></ion-icon>{{ product.time }} min</span>
+      <span class="tag">{{ product.category }}</span>
+    </div>
+
+    <p class="description">{{ product.description }}</p>
+  </section>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <div class="cta-bar">
+    <button class="cta" (click)="addToCart()">
+      <ion-icon name="cart-outline"></ion-icon>
+      Agregar al pedido · {{ product.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}
+    </button>
+  </div>
+  <app-bottom-nav active="menu"></app-bottom-nav>
+</ion-footer>

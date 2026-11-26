@@ -1,0 +1,84 @@
+/* Ionic core */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+/* ---------- Base ---------- */
+ion-content {
+  --background: var(--app-bg);
+}
+
+ion-header,
+ion-footer {
+  background: var(--app-bg);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Piezas compartidas ---------- */
+.app-header {
+  padding: calc(var(--ion-safe-area-top, 0px) + 20px) 16px 12px;
+  background: var(--app-bg);
+}
+
+.page-title {
+  font-family: var(--app-font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--app-ink);
+}
+
+.surface {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+}
+
+.cta-bar {
+  padding: 12px 16px;
+  background: var(--app-bg);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--app-gold);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+
+  &:active { filter: brightness(0.94); }
+  &:disabled { opacity: 0.45; }
+}
+
+.circle-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--app-border);
+  border-radius: 50%;
+  background: var(--app-card);
+  color: var(--app-ink);
+  font-size: 18px;
+}

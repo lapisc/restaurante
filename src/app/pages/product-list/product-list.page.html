@@ -1,0 +1,61 @@
+<ion-header class="ion-no-border">
+  <div class="app-header">
+    <h1 class="page-title">Menú de platillos</h1>
+
+    <input
+      class="search"
+      type="search"
+      placeholder="Buscar platillo..."
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+
+    <div class="chips">
+      @for (c of categories; track c) {
+        <button class="chip" [class.active]="category() === c" (click)="category.set(c)">{{ c }}</button>
+      }
+    </div>
+  </div>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="list">
+    @for (p of filtered(); track p.id) {
+      <article
+        class="card surface"
+        role="button"
+        tabindex="0"
+        appLongPress
+        (longPress)="openContextMenu(p)"
+        (click)="openProduct(p)"
+        (keydown.enter)="openProduct(p)"
+      >
+        <img class="thumb" [src]="p.image" [alt]="p.name" draggable="false" />
+
+        <div class="info">
+          <h3>{{ p.name }}</h3>
+          <p class="desc">{{ p.description }}</p>
+          <div class="meta">
+            <div class="meta-left">
+              <app-rating-stars [rating]="p.rating"></app-rating-stars>
+              <span class="time"><ion-icon name="time-outline"></ion-icon>{{ p.time }} min</span>
+            </div>
+            <span class="price">{{ p.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
+          </div>
+        </div>
+
+        <ion-icon class="chevron" name="chevron-forward"></ion-icon>
+      </article>
+    } @empty {
+      <p class="empty">No encontramos platillos con ese nombre.</p>
+    }
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <app-bottom-nav active="menu"></app-bottom-nav>
+</ion-footer>

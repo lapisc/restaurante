@@ -1,0 +1,86 @@
+.hero {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  background: #e9e1d1;
+  touch-action: none; // necesario para que el pinch no haga scroll ni zoom del navegador
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+
+  &.animating {
+    transition: transform 0.25s ease;
+  }
+}
+
+.back {
+  position: absolute;
+  top: calc(var(--ion-safe-area-top, 0px) + 12px);
+  left: 16px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.body {
+  padding: 20px;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+
+  h1 {
+    font-family: var(--app-font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+}
+
+.price {
+  flex: none;
+  font-family: var(--app-font-display);
+  font-size: 26px;
+  color: var(--app-gold);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.mono {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--app-muted);
+  font-family: var(--app-font-mono);
+  font-size: 12px;
+}
+
+.tag {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #ebe5d8;
+  color: var(--app-muted);
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.description {
+  color: #4a4136;
+  font-size: 15px;
+  line-height: 1.6;
+}
