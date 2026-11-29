@@ -12,8 +12,12 @@
   font-size: 15px;
   outline: none;
 
-  &::placeholder { color: #9b9283; }
-  &:focus { border-color: var(--app-gold); }
+  &::placeholder {
+    color: #9b9283;
+  }
+  &:focus {
+    border-color: var(--app-gold);
+  }
 }
 
 .chips {
@@ -23,7 +27,9 @@
   overflow-x: auto;
   scrollbar-width: none;
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .chip {
@@ -62,7 +68,9 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 
-  &:active { transform: scale(0.985); }
+  &:active {
+    transform: scale(0.985);
+  }
 }
 
 .thumb {

@@ -65,7 +65,7 @@ export class ProductListPage {
     addIcons({ cartOutline, chevronForward, closeOutline, eyeOutline, timeOutline });
   }
 
-  /** Gesto: pull-to-refresh */
+  // Gesto: pull-to-refresh
   async refresh(event: RefresherCustomEvent): Promise<void> {
     this.products.set(await this.productService.refresh());
     await event.target.complete();
@@ -76,7 +76,7 @@ export class ProductListPage {
     this.router.navigate(['/product-info', product.id]);
   }
 
-  /** Gesto: long-press → menú contextual */
+  // Gesto: long-press para menú contextual
   async openContextMenu(product: Product): Promise<void> {
     const sheet = await this.actionSheet.create({
       header: product.name,

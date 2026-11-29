@@ -15,7 +15,7 @@ export type NavTab = 'home' | 'menu' | 'cart' | 'reserve';
   styleUrls: ['bottom-nav.component.scss'],
 })
 export class BottomNavComponent {
-  /** Pestaña resaltada en dorado. */
+  // Pestaña que resaltada en dorado
   @Input() active: NavTab = 'home';
 
   readonly cart = inject(CartService);

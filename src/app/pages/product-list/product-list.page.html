@@ -12,7 +12,7 @@
 
     <div class="chips">
       @for (c of categories; track c) {
-        <button class="chip" [class.active]="category() === c" (click)="category.set(c)">{{ c }}</button>
+      <button class="chip" [class.active]="category() === c" (click)="category.set(c)">{{ c }}</button>
       }
     </div>
   </div>
@@ -25,33 +25,33 @@
 
   <div class="list">
     @for (p of filtered(); track p.id) {
-      <article
-        class="card surface"
-        role="button"
-        tabindex="0"
-        appLongPress
-        (longPress)="openContextMenu(p)"
-        (click)="openProduct(p)"
-        (keydown.enter)="openProduct(p)"
-      >
-        <img class="thumb" [src]="p.image" [alt]="p.name" draggable="false" />
+    <article
+      class="card surface"
+      role="button"
+      tabindex="0"
+      appLongPress
+      (longPress)="openContextMenu(p)"
+      (click)="openProduct(p)"
+      (keydown.enter)="openProduct(p)"
+    >
+      <img class="thumb" [src]="p.image" [alt]="p.name" draggable="false" />
 
-        <div class="info">
-          <h3>{{ p.name }}</h3>
-          <p class="desc">{{ p.description }}</p>
-          <div class="meta">
-            <div class="meta-left">
-              <app-rating-stars [rating]="p.rating"></app-rating-stars>
-              <span class="time"><ion-icon name="time-outline"></ion-icon>{{ p.time }} min</span>
-            </div>
-            <span class="price">{{ p.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
+      <div class="info">
+        <h3>{{ p.name }}</h3>
+        <p class="desc">{{ p.description }}</p>
+        <div class="meta">
+          <div class="meta-left">
+            <app-rating-stars [rating]="p.rating"></app-rating-stars>
+            <span class="time"><ion-icon name="time-outline"></ion-icon>{{ p.time }} min</span>
           </div>
+          <span class="price">{{ p.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
         </div>
+      </div>
 
-        <ion-icon class="chevron" name="chevron-forward"></ion-icon>
-      </article>
+      <ion-icon class="chevron" name="chevron-forward"></ion-icon>
+    </article>
     } @empty {
-      <p class="empty">No encontramos platillos con ese nombre.</p>
+    <p class="empty">No se encontró algún platillo con ese nombre.</p>
     }
   </div>
 </ion-content>

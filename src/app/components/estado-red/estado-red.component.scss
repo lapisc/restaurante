@@ -1,0 +1,25 @@
+:host {
+  display: inline-block;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--app-ink);
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2e9e5b; // verde
+
+  .offline & {
+    background: #d64545; // rojo
+  }
+}
