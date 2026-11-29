@@ -18,6 +18,8 @@ import { add, cartOutline, checkmark, chevronBack, remove, trashOutline } from '
 
 import { BottomNavComponent } from '../../components/bottom-nav/bottom-nav.component';
 import { CartService } from '../../services/cart.service';
+import { RedService } from '../../services/red.service';
+import { EstadoRedComponent } from '../../components/estado-red/estado-red.component';
 
 @Component({
   selector: 'app-cart',
@@ -35,6 +37,7 @@ import { CartService } from '../../services/cart.service';
     IonItemSliding,
     IonList,
     BottomNavComponent,
+    EstadoRedComponent,
   ],
   templateUrl: 'cart.page.html',
   styleUrls: ['cart.page.scss'],
@@ -43,6 +46,7 @@ export class CartPage {
   readonly cart = inject(CartService);
   private readonly location = inject(Location);
   private readonly toast = inject(ToastController);
+  readonly red = inject(RedService);
 
   constructor() {
     addIcons({ add, cartOutline, checkmark, chevronBack, remove, trashOutline });
@@ -52,7 +56,7 @@ export class CartPage {
     this.location.back();
   }
 
-  /** Gesto: swipe sobre un item → eliminar */
+  // Gesto: swipe sobre un item para eliminar
   remove(id: number): void {
     this.cart.remove(id);
   }

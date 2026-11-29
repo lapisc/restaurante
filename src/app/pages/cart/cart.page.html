@@ -9,74 +9,75 @@
 
 <ion-content>
   @if (cart.items().length) {
-    <div class="content">
-      <div class="surface items">
-        <ion-list lines="none">
-          @for (item of cart.items(); track item.product.id) {
-            <ion-item-sliding>
-              <ion-item lines="none">
-                <div class="row">
-                  <img class="thumb" [src]="item.product.image" [alt]="item.product.name" draggable="false" />
+  <div class="content">
+    <div class="surface items">
+      <ion-list lines="none">
+        @for (item of cart.items(); track item.product.id) {
+        <ion-item-sliding>
+          <ion-item lines="none">
+            <div class="row">
+              <img class="thumb" [src]="item.product.image" [alt]="item.product.name" draggable="false" />
 
-                  <div class="row-info">
-                    <h3 class="name">{{ item.product.name }}</h3>
-                    <span class="price">{{ item.product.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
-                  </div>
+              <div class="row-info">
+                <h3 class="name">{{ item.product.name }}</h3>
+                <span class="price">{{ item.product.price | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
+              </div>
 
-                  <div class="qty">
-                    <button class="qty-btn" aria-label="Quitar uno" (click)="cart.decrease(item.product.id)">
-                      <ion-icon name="remove"></ion-icon>
-                    </button>
-                    <span class="qty-num">{{ item.quantity }}</span>
-                    <button class="qty-btn dark" aria-label="Agregar uno" (click)="cart.increase(item.product.id)">
-                      <ion-icon name="add"></ion-icon>
-                    </button>
-                  </div>
+              <div class="qty">
+                <button class="qty-btn" aria-label="Quitar uno" (click)="cart.decrease(item.product.id)">
+                  <ion-icon name="remove"></ion-icon>
+                </button>
+                <span class="qty-num">{{ item.quantity }}</span>
+                <button class="qty-btn dark" aria-label="Agregar uno" (click)="cart.increase(item.product.id)">
+                  <ion-icon name="add"></ion-icon>
+                </button>
+              </div>
 
-                  <button class="trash" aria-label="Eliminar" (click)="remove(item.product.id)">
-                    <ion-icon name="trash-outline"></ion-icon>
-                  </button>
-                </div>
-              </ion-item>
+              <button class="trash" aria-label="Eliminar" (click)="remove(item.product.id)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+          </ion-item>
 
-              <ion-item-options side="end" (ionSwipe)="remove(item.product.id)">
-                <ion-item-option color="danger" expandable (click)="remove(item.product.id)">
-                  <ion-icon slot="top" name="trash-outline"></ion-icon>
-                  Eliminar
-                </ion-item-option>
-              </ion-item-options>
-            </ion-item-sliding>
-          }
-        </ion-list>
+          <ion-item-options side="end" (ionSwipe)="remove(item.product.id)">
+            <ion-item-option color="danger" expandable (click)="remove(item.product.id)">
+              <ion-icon slot="top" name="trash-outline"></ion-icon>
+              Eliminar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+        }
+      </ion-list>
+    </div>
+
+    <div class="surface summary">
+      <div class="line">
+        <span>Subtotal</span>
+        <span>{{ cart.subtotal() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
       </div>
-
-      <div class="surface summary">
-        <div class="line">
-          <span>Subtotal</span>
-          <span>{{ cart.subtotal() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
-        </div>
-        <div class="line">
-          <span>Propina sugerida (10%)</span>
-          <span>{{ cart.tip() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
-        </div>
-        <div class="line total">
-          <span class="total-label">Total</span>
-          <span class="total-amount">{{ cart.total() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
-        </div>
+      <div class="line">
+        <span>Propina sugerida (10%)</span>
+        <span>{{ cart.tip() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
+      </div>
+      <div class="line total">
+        <span class="total-label">Total</span>
+        <span class="total-amount">{{ cart.total() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}</span>
       </div>
     </div>
+  </div>
   } @else {
-    <div class="empty">
-      <ion-icon name="cart-outline"></ion-icon>
-      <p>Tu pedido está vacío.</p>
-      <button class="cta" routerLink="/product-list">Ver menú</button>
-    </div>
+  <div class="empty">
+    <ion-icon name="cart-outline"></ion-icon>
+    <p>Tu pedido está vacío.</p>
+    <button class="cta" routerLink="/product-list">Ver menú</button>
+  </div>
   }
 </ion-content>
 
 <ion-footer class="ion-no-border">
   <div class="cta-bar">
-    <button class="cta" [disabled]="!cart.items().length" (click)="confirm()">
+    <app-estado-red style="display: flex; justify-content: center; align-items: center"></app-estado-red>
+    <button class="cta" [disabled]="!cart.items().length || !red.online()" (click)="confirm()">
       <ion-icon name="checkmark"></ion-icon>
       Confirmar pedido · {{ cart.total() | currency: 'USD' : 'symbol-narrow' : '1.0-0' }}
     </button>

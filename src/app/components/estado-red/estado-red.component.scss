@@ -17,9 +17,5 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #2e9e5b; // verde
-
-  .offline & {
-    background: #d64545; // rojo
-  }
+  background: #d64545;
 }

@@ -1,4 +1,6 @@
-<div class="status" [class.offline]="!online()">
-  <ion-icon [name]="online() ? 'wifi-outline' : 'alert-circle-outline'"></ion-icon>
-  <span class="punto"></span>
-</div>
+@if (!online()) {
+  <div class="status offline">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <span class="punto"></span>
+  </div>
+}

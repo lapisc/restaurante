@@ -1,7 +1,8 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RedService } from '../../services/red.service';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { alertCircleOutline, wifiOutline } from 'ionicons/icons';
+import { alertCircleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-estado-red',
@@ -11,19 +12,9 @@ import { alertCircleOutline, wifiOutline } from 'ionicons/icons';
   styleUrls: ['estado-red.component.scss'],
 })
 export class EstadoRedComponent {
-  readonly online = signal(navigator.onLine);
+  readonly online = inject(RedService).online;
 
   constructor() {
-    addIcons({ wifiOutline, alertCircleOutline });
-  }
-
-  @HostListener('window:online')
-  onOnline(): void {
-    this.online.set(true);
-  }
-
-  @HostListener('window:offline')
-  onOffline(): void {
-    this.online.set(false);
+    addIcons({ alertCircleOutline });
   }
 }
