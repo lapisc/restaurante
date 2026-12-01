@@ -15,6 +15,7 @@ import {
 import { addIcons } from 'ionicons';
 import { cartOutline, chevronForward, closeOutline, eyeOutline, timeOutline } from 'ionicons/icons';
 
+import { RedService } from '../../services/red.service';
 import { BottomNavComponent } from '../../components/bottom-nav/bottom-nav.component';
 import { RatingStarsComponent } from '../../components/rating-stars/rating-stars.component';
 import { LongPressDirective } from '../../directives/long-press.directive';
@@ -46,6 +47,7 @@ export class ProductListPage {
   private readonly router = inject(Router);
   private readonly actionSheet = inject(ActionSheetController);
   private readonly toast = inject(ToastController);
+  private readonly network = inject(RedService);
 
   readonly categories = ['Todos', 'Pescados', 'Mariscos', 'Ceviches'];
 
@@ -67,6 +69,12 @@ export class ProductListPage {
 
   // Gesto: pull-to-refresh
   async refresh(event: RefresherCustomEvent): Promise<void> {
+    if (!this.network.online()) {
+      await event.target.complete();
+      this.showToast('Sin conexión. No se pudo actualizar el menú');
+      return;
+    }
+
     this.products.set(await this.productService.refresh());
     await event.target.complete();
     this.showToast('Menú actualizado');
