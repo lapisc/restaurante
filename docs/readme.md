@@ -8,4 +8,4 @@ También buscamos permitir que el cliente consulte el menú completo del restaur
 
 ## diagrama
 
-![diagrama](d.jpeg)
+![diagrama](d.png)
