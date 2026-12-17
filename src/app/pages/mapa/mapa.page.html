@@ -1,0 +1,26 @@
+<ion-header class="ion-no-border">
+  <div class="app-header header-row">
+    <button class="circle-btn" aria-label="Volver" (click)="goBack()"><ion-icon name="chevron-back"></ion-icon></button>
+    <h1 class="page-title">Ubicación</h1>
+  </div>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <main class="map-page">
+    <section class="map-card"><div id="mapa-leaflet" role="application" aria-label="Mapa interactivo de OpenStreetMap"></div></section>
+    @if (error) { <p class="error">{{ error }}</p> }
+    <section class="surface info-card">
+      <div class="section-heading"><div><span class="eyebrow">TU DISPOSITIVO</span><h2>Ubicación actual</h2></div><button class="text-button" (click)="updatePosition()"><ion-icon name="locate-outline"></ion-icon> Actualizar</button></div>
+      @if (position; as p) {
+        <div class="coordinates"><div><span>Latitud</span><strong>{{ p.latitude | number:'1.5-5' }}</strong></div><div><span>Longitud</span><strong>{{ p.longitude | number:'1.5-5' }}</strong></div><div><span>Precisión</span><strong>{{ p.accuracy | number:'1.0-0' }} m</strong></div></div>
+      } @else { <p class="muted">Solicitando ubicación…</p> }
+      <button class="cta" (click)="toggleTracking()"><ion-icon [name]="tracking ? 'pause' : 'play'"></ion-icon>{{ tracking ? 'Detener seguimiento' : 'Iniciar seguimiento' }}</button>
+    </section>
+    <section class="surface info-card">
+      <span class="eyebrow">GEOVALLA SIMULADA</span><h2>Distancia al punto objetivo</h2>
+      <div class="inputs"><label>Latitud<input type="number" step="0.0001" [(ngModel)]="destinationLat" (ngModelChange)="position && updatePosition()"></label><label>Longitud<input type="number" step="0.0001" [(ngModel)]="destinationLng" (ngModelChange)="position && updatePosition()"></label><label>Radio (m)<input type="number" min="10" [(ngModel)]="radius"></label></div>
+      @if (distance !== undefined) { <p class="fence" [class.inside]="insideFence">{{ insideFence ? 'Dentro' : 'Fuera' }} del radio · {{ distance | number:'1.0-0' }} m</p> }
+      <p class="muted">La distancia se calcula con la fórmula de Haversine.</p>
+    </section>
+    <section class="surface info-card sensor-card"><div><span class="eyebrow">SENSOR DEL DISPOSITIVO</span><h2>Acelerómetro</h2></div><button class="text-button" (click)="toggleSensor()">{{ sensorActive ? 'Desactivar' : 'Activar' }}</button><div class="coordinates"><div><span>X</span><strong>{{ acceleration.x | number:'1.1-2' }}</strong></div><div><span>Y</span><strong>{{ acceleration.y | number:'1.1-2' }}</strong></div><div><span>Z</span><strong>{{ acceleration.z | number:'1.1-2' }}</strong></div></div></section>
+  </main>
+</ion-content>

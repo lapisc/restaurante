@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-// Rutas mínimas para que el proyecto funcione. Reemplázalas cuando quieras.
+// Rutas mínimas para que el proyecto funcione.
 export const routes: Routes = [
   { path: '', redirectTo: 'main', pathMatch: 'full' },
   {
@@ -18,6 +18,10 @@ export const routes: Routes = [
   {
     path: 'cart',
     loadComponent: () => import('./pages/cart/cart.page').then((m) => m.CartPage),
+  },
+  {
+    path: 'mapa',
+    loadComponent: () => import('./pages/mapa/mapa.page').then((m) => m.MapaPage),
   },
   { path: '**', redirectTo: 'main' },
 ];
